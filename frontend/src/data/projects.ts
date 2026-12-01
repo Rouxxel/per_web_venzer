@@ -883,6 +883,7 @@ export const projects_en: Project[] = [
     ],
     classifications: ["Fullstack", "AI/Data", "Hackathon", "Industrial", "Research/Experimental", "Tooling", "Dev Tools", "Security"],
     github: "https://github.com/Rouxxel/dreamguard",
+    demo: "https://youtu.be/KkWz55FznoY",
   },
   {
     title: "WorthJob - Know if a job is worth your time",
@@ -911,6 +912,7 @@ export const projects_en: Project[] = [
     ],
     classifications: ["Fullstack", "Web", "AI/Data", "Hackathon", "Database", "MCP", "Security"],
     github: "https://github.com/Rouxxel/WorthJob",
+    demo: "https://youtu.be/prbQk0heqas",
   },
   {
     title: "Repilot - AI site visit copilot",
