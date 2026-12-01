@@ -960,7 +960,7 @@ export const projects_en: Project[] = [
       "Security Hardening",
       "Networking",
     ],
-    classifications: ["Mobile", "Desktop", "Standalone", "Personal", "Security"],
+    classifications: ["Mobile", "Desktop", "Standalone", "Personal"],
   },
   {
     title: "Personal portfolio website",
