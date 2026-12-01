@@ -9,6 +9,7 @@ export const DOMAIN_TECH_OPTIONS = [
   "Fullstack",
   "Standalone",
   "Mobile",
+  "Desktop",
   "Database",
   "Web",
   "MLOps",
@@ -16,6 +17,7 @@ export const DOMAIN_TECH_OPTIONS = [
   "AI/Data",
   "Privacy",
   "AR",
+  "Security",
 ] as const;
 
 export const CONTEXT_OPTIONS = [
@@ -67,6 +69,7 @@ export const DOMAIN_TECH_OPTIONS_ES = [
   "Fullstack",
   "Autónoma",
   "Móvil",
+  "Escritorio",
   "Base de datos",
   "Web",
   "MLOps",
@@ -74,6 +77,7 @@ export const DOMAIN_TECH_OPTIONS_ES = [
   "IA / Datos",
   "Privacidad",
   "RA",
+  "Seguridad",
 ] as const;
 
 /** Spanish display labels mapped by index to canonical CONTEXT_OPTIONS values. */
@@ -119,13 +123,15 @@ export const DOMAIN_TECH_OPTIONS_FR = [
   "Fullstack",
   "Autonome",
   "Mobile",
+  "Bureau",
   "Base de données",
   "Web",
   "MLOps",
   "MCP",
   "IA / Données",
   "Confidentialité",
-  "RA"
+  "RA",
+  "Sécurité"
 ] as const;
 
 /** French display labels mapped by index to canonical CONTEXT_OPTIONS values. */
@@ -171,6 +177,7 @@ export const DOMAIN_TECH_OPTIONS_DE = [
   "Fullstack",
   "Eigenständig",
   "Mobil",
+  "Desktop",
   "Datenbank",
   "Web",
   "MLOps",
@@ -178,6 +185,7 @@ export const DOMAIN_TECH_OPTIONS_DE = [
   "KI / Daten",
   "Datenschutz",
   "AR",
+  "Sicherheit",
 ] as const;
 
 /** German display labels mapped by index to canonical CONTEXT_OPTIONS values. */

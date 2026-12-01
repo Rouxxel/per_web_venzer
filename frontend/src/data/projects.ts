@@ -659,7 +659,7 @@ export const projects_en: Project[] = [
       "Desktop App",
       "System Tray"
     ],
-    classifications: ["Frontend", "Personal", "Tooling", "Dev Tools", "Standalone"],
+    classifications: ["Frontend", "Personal", "Tooling", "Dev Tools", "Standalone", "Desktop"],
     live_demo: "https://marketplace.visualstudio.com/items?itemName=Rouxxel.companion-sonion",
     github: "https://github.com/Rouxxel/companion_sonion",
     demo: "https://youtu.be/dRxlxQuYZBY",
@@ -690,7 +690,7 @@ export const projects_en: Project[] = [
       "Self-hosted",
       "Protocol Design",
     ],
-    classifications: ["Personal", "Tooling", "Dev Tools", "Standalone", "Backend", "Privacy"],
+    classifications: ["Personal", "Tooling", "Dev Tools", "Standalone", "Backend", "Privacy", "Security"],
     //github: "https://github.com/Rouxxel/CTAS",
   },
   {
@@ -712,7 +712,7 @@ export const projects_en: Project[] = [
       "GitHub Actions",
       "Tray app",
     ],
-    classifications: ["Personal", "Tooling", "Dev Tools", "Standalone"],
+    classifications: ["Personal", "Tooling", "Dev Tools", "Standalone", "Desktop"],
     //github: "https://github.com/Rouxxel/MB_native",
   },
   {
@@ -881,7 +881,7 @@ export const projects_en: Project[] = [
       "pytest",
       "REST API",
     ],
-    classifications: ["Fullstack", "AI/Data", "Hackathon", "Industrial", "Research/Experimental", "Tooling", "Dev Tools"],
+    classifications: ["Fullstack", "AI/Data", "Hackathon", "Industrial", "Research/Experimental", "Tooling", "Dev Tools", "Security"],
     github: "https://github.com/Rouxxel/dreamguard",
   },
   {
@@ -909,7 +909,7 @@ export const projects_en: Project[] = [
       "REST API",
       "Docker",
     ],
-    classifications: ["Fullstack", "Web", "AI/Data", "Hackathon", "Database", "MCP"],
+    classifications: ["Fullstack", "Web", "AI/Data", "Hackathon", "Database", "MCP", "Security"],
     github: "https://github.com/Rouxxel/WorthJob",
   },
   {
@@ -942,6 +942,25 @@ export const projects_en: Project[] = [
     classifications: ["Fullstack", "Web", "AI/Data", "Hackathon", "Industrial", "Mobile"],
     github: "https://github.com/Rouxxel/repilot",
     demo: "https://youtu.be/Z2NvWKmnAnM",
+  },
+  {
+    title: "PocketDesk - Your PC in your pocket",
+    image: "/images/pocket_desk/init_logo.jpg",
+    description:
+      "Personal remote-access system born from a simple itch: not wanting to carry a laptop everywhere. PocketDesk turns an Android phone into a window into a Windows PC - a Windows host companion streams the desktop over WebRTC, a signaling backend brokers the connection without exposing the machine publicly, and the Android client provides host tabs and quick-action buttons for controlling the computer remotely. Security hardening is designed around private-only access (no public exposure) and phone lock, with the WebRTC stack being replaced by a hardened implementation plus legacy fallback. A personal project, kept private by choice - no public release.",
+    tags: [
+      "WebRTC",
+      "Android",
+      "Windows",
+      "Remote Desktop",
+      "Signaling",
+      "Real-time Communication",
+      "Mobile App",
+      "Desktop App",
+      "Security Hardening",
+      "Networking",
+    ],
+    classifications: ["Mobile", "Desktop", "Standalone", "Personal", "Security"],
   },
   {
     title: "Personal portfolio website",
@@ -1045,6 +1064,8 @@ const projectDescriptionsEs: Record<string, string> = {
     "Filtro personal de carrera con IA que responde tres preguntas sobre cualquier oferta de trabajo - ¿Puedo confiar en ella? ¿Encajo bien? ¿Es adecuada para mí? - y ofrece una recomendación clara. Construido como extensión de Chrome (panel lateral Manifest V3) que habla por HTTPS+JWT con un backend FastAPI y Supabase PostgreSQL; las claves de IA y las credenciales de base de datos nunca salen del backend. Investiga anuncios de empleo con fetching protegido contra SSRF, extracción JSON-LD/texto y fallback de descripción pegada, los normaliza con Gemini e investiga empleadores de forma independiente con Tavily, almacenando evidencia con enlaces a las fuentes. El Trust Engine puntúa el riesgo de estafa, el riesgo de ghost-job y la transparencia del empleador; los motores Candidate Fit y Personal Alignment puntúan cada oferta contra el perfil de CV revisado del usuario (subido de forma privada, anonimizado antes del procesamiento con IA) y sus preferencias, mostrando los requisitos no verificados explícitamente. Un motor de recomendación los combina (40/35/25) tras una puerta de seguridad de confianza en una de cinco etiquetas con explicabilidad, enlaces de evidencia y próximos pasos.",
   "Repilot - AI site visit copilot":
     "Copiloto de IA multimodal para visitas técnicas de instalaciones residenciales de solar, baterías, wallbox y bombas de calor, construido en el Big Berlin Hack 2026. A partir de fotos sin ordenar, una transcripción diarizada de la conversación y notas de voz opcionales, rellena checklists complejos de instalación automáticamente: ordenación de fotos pixel-first en slots exactos con quality gate (reflejos, desenfoque, dedos obstruyendo), rellenado de campos con citas clicables de fotos y transcripción con timestamp, scores de confianza y visibilidad condicional determinista. Los guardrails de cero-alucinación nunca inventan respuestas ausentes ni pre-rellenan firmas; la detección de conflictos cross-modal señala contradicciones entre lo hablado y lo visual y peligros de dominio (techos de amianto, armarios de fusibles antiguos, distancias de bombas de calor) con citas regulatorias alemanas en vivo (TRGS 519, VDE-AR-N 4100, TA Lärm) vía Tavily. Incluye un copiloto de voz manos libres (Gradium STT/TTS), modo de campo móvil con cola offline para sótanos, un router de modelos de dos niveles (Gemini primario, failover a Nebius), backend FastAPI, frontend React 19 y una suite de benchmarks con 100% de tasa de cero-alucinación y 86,3% de precisión de campos.",
+  "PocketDesk - Your PC in your pocket":
+    "Sistema personal de acceso remoto nacido de una simple molestia: no querer llevar el portátil a todas partes. PocketDesk convierte un teléfono Android en una ventana a un PC Windows: un host companion de Windows transmite el escritorio por WebRTC, un backend de señalización negocia la conexión sin exponer la máquina públicamente, y el cliente Android ofrece pestañas de host y botones de acción rápida para controlar el ordenador remotamente. El hardening de seguridad está diseñado en torno a acceso privado únicamente (sin exposición pública) y bloqueo del teléfono, con el stack WebRTC siendo reemplazado por una implementación endurecida más fallback legacy. Un proyecto personal, mantenido privado por elección - sin lanzamiento público.",
   "Personal portfolio website":
     "El sitio web en el que estás ahora: portafolio responsivo construido con React + TypeScript (Vite), Tailwind CSS y shadcn/ui (Radix UI). Usa animaciones con Framer Motion, React Router, TanStack Query y formularios con React Hook Form + Zod; probado con Vitest/React Testing Library, linting con ESLint y desplegado en Vercel con auditorías de seguridad en GitHub Actions. Tiene soporte para varios lenguajes",
 };
@@ -1119,6 +1140,8 @@ const projectDescriptionsFr: Record<string, string> = {
     "Filtre de carrière IA personnel qui répond à trois questions sur toute offre d'emploi - Puis-je lui faire confiance ? Suis-je un bon profil ? Est-ce fait pour moi ? - et fournit une recommandation claire. Construit comme une extension Chrome (panneau latéral Manifest V3) communiquant en HTTPS+JWT avec un backend FastAPI et Supabase PostgreSQL ; les clés IA et les identifiants de base de données ne quittent jamais le backend. Il examine les annonces avec du fetching protégé contre les SSRF, extraction JSON-LD/texte et repli sur description collée, les normalise avec Gemini et recherche les employeurs indépendamment avec Tavily, en stockant les preuves avec leurs liens sources. Le Trust Engine score le risque d'arnaque, le risque d'offre fantôme et la transparence de l'employeur ; les moteurs Candidate Fit et Personal Alignment évaluent chaque offre par rapport au profil de CV vérifié de l'utilisateur (téléversé en privé, anonymisé avant tout traitement IA) et à ses préférences, en affichant explicitement les exigences non vérifiées. Un moteur de recommandation les combine (40/35/25) derrière une barrière de confiance en l'un de cinq labels avec explicabilité, liens de preuves et prochaines étapes.",
   "Repilot - AI site visit copilot":
     "Copilote IA multimodal pour les visites techniques résidentielles de solaire, batteries, wallbox et pompes à chaleur, construit au Big Berlin Hack 2026. À partir de photos non triées, d'une transcription diarisée de la conversation et de notes vocales optionnelles, il remplit automatiquement des checklists d'installation complexes : tri de photos pixel-first dans des slots exacts avec quality gate (reflets, flou, doigts obstruant), remplissage de champs avec citations cliquables de photos et de transcription horodatée, scores de confiance et visibilité conditionnelle déterministe. Les garde-fous zéro-hallucination ne devinent jamais les réponses absentes ni ne pré-remplissent les signatures ; la détection de conflits cross-modaux signale les contradictions entre parole et image ainsi que les dangers du domaine (toits en amiante, armoires à fusibles obsolètes, dégagements de pompes à chaleur) avec des citations réglementaires allemandes en direct (TRGS 519, VDE-AR-N 4100, TA Lärm) via Tavily. Comprend un copilote vocal mains libres (Gradium STT/TTS), un mode terrain mobile avec file offline pour les caves, un routeur de modèles à deux niveaux (Gemini primaire, failover Nebius), un backend FastAPI, un frontend React 19 et une suite de benchmarks avec 100 % de taux zéro-hallucination et 86,3 % de précision des champs.",
+  "PocketDesk - Your PC in your pocket":
+    "Système personnel d'accès à distance né d'une simple frustration : ne plus vouloir transporter son ordinateur portable partout. PocketDesk transforme un téléphone Android en fenêtre sur un PC Windows : un host companion Windows diffuse le bureau via WebRTC, un backend de signalisation négocie la connexion sans exposer la machine publiquement, et le client Android offre des onglets hôte et des boutons d'action rapide pour contrôler l'ordinateur à distance. Le durcissement de sécurité est conçu autour d'un accès strictement privé (aucune exposition publique) et du verrouillage du téléphone, le stack WebRTC étant remplacé par une implémentation durcie avec repli legacy. Un projet personnel, gardé privé par choix - pas de publication publique.",
   "Personal portfolio website":
     "Le site que vous consultez actuellement : portfolio responsive construit avec React + TypeScript (Vite), Tailwind CSS et shadcn/ui (Radix UI). Utilise Framer Motion, React Router, TanStack Query et formulaires avec React Hook Form + Zod; testé avec Vitest/React Testing Library, linté avec ESLint et déployé sur Vercel avec audits de sécurité GitHub Actions. Prise en charge multilingue incluse.",
 };
@@ -1193,6 +1216,8 @@ const projectDescriptionsDe: Record<string, string> = {
     "Persönlicher KI-Karriere-Filter, der zu jeder Stellenanzeige drei Fragen beantwortet - Kann ich ihr vertrauen? Passe ich gut? Ist sie richtig für mich? - und eine klare Empfehlung liefert. Gebaut als Chrome-Erweiterung (Manifest-V3-Sidepanel), die über HTTPS+JWT mit einem FastAPI-Backend und Supabase PostgreSQL kommuniziert; KI-Schlüssel und Datenbank-Zugangsdaten verlassen das Backend nie. Untersucht Stellenanzeigen mit SSRF-geschütztem Fetching, JSON-LD-/Textextraktion und Fallback auf eingefügte Beschreibungen, normalisiert sie mit Gemini und recherchiert Arbeitgeber unabhängig mit Tavily, wobei Evidenz mit Quellenlinks gespeichert wird. Die Trust Engine bewertet Betrugsrisiko, Ghost-Job-Risiko und Arbeitgebertransparenz; die Engines Candidate Fit und Personal Alignment bewerten jede Stelle gegen das geprüfte CV-Profil des Nutzers (privat hochgeladen, vor der KI-Verarbeitung redigiert) und die Präferenzen, mit explizit angezeigten unverifizierten Anforderungen. Eine Empfehlungs-Engine kombiniert sie (40/35/25) hinter einem Trust-Safety-Gate zu einem von fünf Labels mit Erklärbarkeit, Evidenzlinks und nächsten Schritten.",
   "Repilot - AI site visit copilot":
     "Multimodaler KI-Copilot für Vor-Ort-Termine bei privaten Solar-, Batterie-, Wallbox- und Wärmepumpen-Installationen, gebaut beim Big Berlin Hack 2026. Aus unsortierten Baustellenfotos, einem diarisierten Gesprächstranskript und optionalen Sprachnotizen füllt er komplexe Installations-Checklisten automatisch aus: pixel-first-Fotosortierung in exakte Slots mit Quality-Gate (Reflexionen, Unschärfe, Finger im Bild), belegbasiertes Ausfüllen mit klickbaren Foto- und zeitgestempelten Transkript-Zitaten, Konfidenz-Scores und deterministischer Conditional Visibility. Zero-Hallucination-Guardrails raten fehlende Antworten nie und füllen Unterschriften nie vorab aus; die cross-modale Konflikterkennung meldet Widersprüche zwischen Gesprochenem und Sichtbarem sowie Domänen-Gefahren (Asbestdächer, veraltete Sicherungsschränke, Wärmepumpen-Abstände) mit Live-Zitaten deutscher Vorschriften (TRGS 519, VDE-AR-N 4100, TA Lärm) via Tavily. Enthält einen Hands-free-Sprachcopiloten (Gradium STT/TTS), Mobile-Field-Mode mit Keller-Offline-Queue, einen Two-Tier-Model-Router (Gemini primär, Nebius-Failover), FastAPI-Backend, React-19-Frontend und eine Benchmark-Suite mit 100 % Zero-Hallucination-Rate und 86,3 % Feld-Accuracy.",
+  "PocketDesk - Your PC in your pocket":
+    "Persönliches Remote-Access-System, geboren aus einem einfachen Wunsch: den Laptop nicht überall mitschleppen zu müssen. PocketDesk verwandelt ein Android-Handy in ein Fenster zum Windows-PC: Ein Windows-Host-Companion streamt den Desktop über WebRTC, ein Signaling-Backend vermittelt die Verbindung, ohne die Maschine öffentlich zu exponieren, und der Android-Client bietet Host-Tabs und Quick-Action-Buttons zur Fernsteuerung des Computers. Das Security-Hardening ist auf rein privaten Zugriff ausgelegt (keine öffentliche Exposition) und Phone Lock; der WebRTC-Stack wird durch eine gehärtete Implementierung mit Legacy-Fallback ersetzt. Ein persönliches Projekt, bewusst privat gehalten - kein öffentliches Release.",
   "Personal portfolio website":
     "Die Website, die Sie gerade sehen: responsives Portfolio mit React + TypeScript (Vite), Tailwind CSS und shadcn/ui (Radix UI). Framer Motion, React Router, TanStack Query, React Hook Form + Zod; Vitest/React Testing Library, ESLint, Deployment auf Vercel mit GitHub-Actions-Sicherheitsaudits. Mehrsprachig.",
 };
