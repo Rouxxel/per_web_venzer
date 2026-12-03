@@ -19,3 +19,11 @@ export const isLanguageCode = (code: string): code is LanguageCode =>
 /** Picks the value for `code`, falling back to the default language for unknown codes. */
 export const localize = <T>(value: Localized<T>, code: string): T =>
   value[isLanguageCode(code) ? code : DEFAULT_LANGUAGE];
+
+/** Shown as the end of an ongoing period, e.g. "04.2026 — Present". */
+export const PRESENT_LABEL: Localized = {
+  en: "Present",
+  es: "Presente",
+  fr: "Présent",
+  de: "Heute",
+};

@@ -101,6 +101,20 @@ try {
       }
     }
     const normalizedBaseline = normalize(baseline);
+    // Intentional data changes made during the migration (each must still hold exactly).
+    const INTENDED_CHANGES = [
+      // Phase 5: Beeing role ended 11.2026 (decision 0.1); ES/FR/DE previously said "ongoing".
+      { path: ["languages", "es", "experience", 0, "period"], from: "04.2026 — Presente", to: "04.2026 — 11.2026" },
+      { path: ["languages", "fr", "experience", 0, "period"], from: "04.2026 — Présent", to: "04.2026 — 11.2026" },
+      { path: ["languages", "de", "experience", 0, "period"], from: "04.2026 — Heute", to: "04.2026 — 11.2026" },
+    ];
+    for (const { path, from, to } of INTENDED_CHANGES) {
+      const parent = path.slice(0, -1).reduce((node, key) => node?.[key], normalizedBaseline);
+      const key = path[path.length - 1];
+      if (parent?.[key] !== from) throw new Error(`Baseline value at ${path.join(".")} is not ${JSON.stringify(from)}`);
+      parent[key] = to;
+    }
+    console.log(`Applied ${INTENDED_CHANGES.length} intended change(s) to the baseline before comparing.`);
     const differences = diff(normalizedBaseline, snapshot);
     if (differences.length === 0) {
       console.log("Parity OK: current data matches the baseline.");

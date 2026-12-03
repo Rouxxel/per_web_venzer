@@ -33,7 +33,7 @@ const Experience = () => {
           <div className="space-y-10">
             {experienceEntries.map((entry, i) => (
               <motion.div
-                key={i}
+                key={entry.id}
                 initial={{ opacity: 0, x: -40 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
