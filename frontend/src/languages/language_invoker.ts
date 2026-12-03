@@ -3,6 +3,9 @@ import englishLanguage from "./eng.json";
 import spanishLanguage from "./esp.json";
 import germanLanguage from "./deu.json";
 import frenchLanguage from "./fra.json";
+import { DEFAULT_LANGUAGE, isLanguageCode, type LanguageCode } from "@/data/i18n";
+
+export type { LanguageCode };
 
 /**
  * Base schema inferred from the English language file.
@@ -13,22 +16,21 @@ export type LanguageData = typeof englishLanguage;
 /**
  * Language registry.
  * Add new language imports here as you create more JSON files.
+ * Typed by `LanguageCode`, so every code in `SUPPORTED_LANGUAGES` must be registered.
  */
-const languageRegistry: Record<string, LanguageData> = {
+const languageRegistry: Record<LanguageCode, LanguageData> = {
   en: englishLanguage,
   es: spanishLanguage,
   de: germanLanguage,
   fr: frenchLanguage,
 };
 
-export type LanguageCode = keyof typeof languageRegistry;
-
 /**
  * Current in-memory language state.
  * Note: `useLanguage()` is the recommended API for React components so they re-render
  * when `setLanguage()` changes the active language.
  */
-export let currentLanguageCode: LanguageCode = "en";
+export let currentLanguageCode: LanguageCode = DEFAULT_LANGUAGE;
 export let language: LanguageData = languageRegistry[currentLanguageCode];
 const listeners = new Set<() => void>();
 
@@ -37,7 +39,7 @@ const listeners = new Set<() => void>();
  * Falls back to English when the code is unknown.
  */
 export const getLanguage = (languageCode: string): LanguageData =>
-  languageRegistry[languageCode] ?? languageRegistry.en;
+  languageRegistry[isLanguageCode(languageCode) ? languageCode : DEFAULT_LANGUAGE];
 
 /**
  * Switches the global language variable.
@@ -45,8 +47,7 @@ export const getLanguage = (languageCode: string): LanguageData =>
  */
 export const setLanguage = (languageCode: string): LanguageData => {
   const nextLanguage = getLanguage(languageCode);
-  currentLanguageCode =
-    languageRegistry[languageCode] != null ? (languageCode as LanguageCode) : "en";
+  currentLanguageCode = isLanguageCode(languageCode) ? languageCode : DEFAULT_LANGUAGE;
   language = nextLanguage;
   listeners.forEach((listener) => listener());
   return language;
@@ -94,12 +95,15 @@ export default language;
 /*
 How to add another language JSON:
 
+0) Add the language code to SUPPORTED_LANGUAGES in src/data/i18n.ts.
+   The compiler then lists every place that needs the new language
+   (this registry and every Localized value in src/data).
 1) Create the file in this folder (example: es.json, de.json).
 2) Copy eng.json structure exactly and only translate values.
 3) Add import(s) at the top of this file:
    import spanishLanguage from "./es.json";
 4) Register it in languageRegistry:
-   const languageRegistry: Record<string, LanguageData> = {
+   const languageRegistry: Record<LanguageCode, LanguageData> = {
      en: englishLanguage,
      es: spanishLanguage,
    };

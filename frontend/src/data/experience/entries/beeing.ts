@@ -1,0 +1,28 @@
+import { defineExperience } from "../types";
+
+export default defineExperience({
+  id: "beeing",
+  type: "work",
+  period: { start: "04.2026", end: "11.2026" },
+  //link: "https://www.beeing.com/",
+  relatedProjectId: "beeing",
+  company: "Beeing",
+  title: {
+    en: "Fullstack developer",
+    es: "Desarrollador Fullstack",
+    fr: "Développeur Fullstack",
+    de: "Fullstack-Entwickler",
+  },
+  location: {
+    en: "Berlin, Germany",
+    es: "Berlín, Alemania",
+    fr: "Berlin, Allemagne",
+    de: "Berlin, Deutschland",
+  },
+  description: {
+    en: "Took ownership of an AI-powered wellness platform and led refactoring, extension and ongoing development across frontend, backend, database, AI integrations and deployment infrastructure. Developed and maintained a Next.js/React/TypeScript frontend and FastAPI/Python backend. Integrated and orchestrated multiple AI and audio providers, including Google Gemini, OpenRouter, ElevenLabs and Deepgram for LLM generation, TTS, STT and voice cloning. Implemented Supabase/PostgreSQL data, authentication and storage infrastructure, including sessions, session claiming, email/password authentication, Google OAuth and persistent session history. Built an internal analytics and operations dashboard from scratch using React/Vite and FastAPI, providing metrics on users, sessions, AI generation, TTS providers, speech engines, costs, wellness, voice input, soundscapes and infrastructure. Integrated external APIs and infrastructure services including Vercel, Railway, Render, Supabase and ElevenLabs. Established and maintained CI/CD and security workflows using GitHub Actions, automated testing, dependency and security checks, secret scanning and deployment pipelines. Developed automated testing across the stack using pytest, Vitest and Playwright, covering backend services, frontend functionality and end-to-end user flows.",
+    es: "Asumí la propiedad de una plataforma de bienestar con IA y lideré la refactorización, ampliación y el desarrollo continuo en frontend, backend, base de datos, integraciones de IA e infraestructura de despliegue. Desarrollé y mantuve un frontend Next.js/React/TypeScript y un backend FastAPI/Python. Integré y orquesté varios proveedores de IA y audio, incluidos Google Gemini, OpenRouter, ElevenLabs y Deepgram para generación LLM, TTS, STT y clonación de voz. Implementé infraestructura de datos, autenticación y almacenamiento con Supabase/PostgreSQL, incluyendo sesiones, reclamación de sesiones, autenticación email/contraseña, Google OAuth e historial persistente. Construí desde cero un panel interno de analíticas y operaciones con React/Vite y FastAPI, con métricas de usuarios, sesiones, generación IA, proveedores TTS, motores de voz, costes, bienestar, entrada de voz, paisajes sonoros e infraestructura. Integré APIs e infraestructura externas en Vercel, Railway, Render, Supabase y ElevenLabs. Establecí y mantuve flujos CI/CD y de seguridad con GitHub Actions, pruebas automatizadas, comprobaciones de dependencias y seguridad, escaneo de secretos y pipelines de despliegue. Desarrollé pruebas automatizadas en todo el stack con pytest, Vitest y Playwright, cubriendo servicios backend, funcionalidad frontend y flujos end-to-end.",
+    fr: "Prise en charge d’une plateforme de bien-être alimentée par l’IA et pilotage du refactoring, de l’extension et du développement continu sur le frontend, le backend, la base de données, les intégrations IA et l’infrastructure de déploiement. Développement et maintenance d’un frontend Next.js/React/TypeScript et d’un backend FastAPI/Python. Intégration et orchestration de plusieurs fournisseurs IA et audio, dont Google Gemini, OpenRouter, ElevenLabs et Deepgram pour génération LLM, TTS, STT et clonage vocal. Mise en place de l’infrastructure Supabase/PostgreSQL (données, authentification, stockage), sessions, revendication de session, email/mot de passe, Google OAuth et historique persistant. Création d’un tableau de bord interne d’analytique et d’opérations avec React/Vite et FastAPI (utilisateurs, sessions, génération IA, TTS, moteurs vocaux, coûts, bien-être, saisie vocale, soundscapes, infrastructure). Intégration d’API et services sur Vercel, Railway, Render, Supabase et ElevenLabs. CI/CD et sécurité via GitHub Actions, tests automatisés, contrôles de dépendances et secrets, pipelines de déploiement. Tests automatisés avec pytest, Vitest et Playwright (backend, frontend, E2E).",
+    de: "Übernahme einer KI-gestützten Wellness-Plattform und Leitung von Refactoring, Erweiterung und laufender Entwicklung über Frontend, Backend, Datenbank, KI-Integrationen und Deployment-Infrastruktur. Entwicklung und Pflege eines Next.js/React/TypeScript-Frontends und FastAPI/Python-Backends. Integration und Orchestrierung mehrerer KI- und Audio-Provider, darunter Google Gemini, OpenRouter, ElevenLabs und Deepgram für LLM-Generierung, TTS, STT und Voice Cloning. Supabase/PostgreSQL für Daten, Authentifizierung und Storage, inkl. Sessions, Session Claiming, E-Mail/Passwort, Google OAuth und persistentem Session-Verlauf. Aufbau eines internen Analytics- und Operations-Dashboards mit React/Vite und FastAPI (Nutzer, Sessions, KI-Generierung, TTS-Provider, Speech Engines, Kosten, Wellness, Spracheingabe, Soundscapes, Infrastruktur). Anbindung externer APIs und Infrastruktur auf Vercel, Railway, Render, Supabase und ElevenLabs. CI/CD- und Security-Workflows mit GitHub Actions, automatisierten Tests, Dependency- und Security-Checks, Secret Scanning und Deployment-Pipelines. Automatisierte Tests mit pytest, Vitest und Playwright über den gesamten Stack.",
+  },
+});

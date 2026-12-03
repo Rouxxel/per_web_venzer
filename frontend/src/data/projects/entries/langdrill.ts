@@ -1,0 +1,41 @@
+import { defineProject } from "../types";
+
+export default defineProject({
+  id: "langdrill",
+  title: "Langdrill - Educational platform (Stealth startup)",
+  image: "/images/langdrill/langdrill_logo.png",
+  tags: [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Generative AI",
+    "Tailwind CSS",
+    "Python",
+    "FastAPI",
+    "OpenAI API",
+    "Redis",
+    "Supabase",
+    "PostgreSQL",
+    "shadcn/ui",
+    "Radix UI",
+    "TanStack Query",
+    "React Router",
+    "Figma",
+    "UX/UI Design",
+    "REST API",
+    "JWT",
+    "Render",
+    "Vercel",
+  ],
+  classifications: ["Frontend", "Database", "Web", "AI/Data", "Professional", "Educational"],
+  links: {
+    github: "https://github.com/Rouxxel/langdrill",
+    live_demo: "https://langdrill.vercel.app",
+  },
+  description: {
+    en: "As a frontend developer, I worked on an AI-enhanced educational platform built on a React+TS frontend framework and Python-based FastAPI backend. It features role-based access for teachers/students, AI-powered exercise generation (writing, reading, listening with TTS and coversation with AI/voice agent), classroom management, assignment tracking, student analytics and template system. It was also connected to a Supabase database (PostgreSQL) for user authentication and data storage.",
+    es: "Como desarrollador frontend, trabajé en una plataforma educativa mejorada con IA construida con React+TS en frontend y FastAPI en backend. Incluye acceso por roles para profesores/estudiantes, generación de ejercicios con IA (escritura, lectura, escucha con TTS y conversación con agente de voz/IA), gestión de clases, seguimiento de tareas, analíticas de estudiantes y sistema de plantillas. También estaba conectada a Supabase (PostgreSQL) para autenticación y almacenamiento de datos.",
+    fr: "En tant que développeur frontend, j’ai travaillé sur une plateforme éducative améliorée par IA, construite avec React+TS pour le frontend et FastAPI pour le backend. Elle inclut un accès par rôle pour enseignants/étudiants, génération d’exercices IA (écriture, lecture, écoute avec TTS et conversation avec agent IA/voix), gestion de classes, suivi des devoirs, analyses des étudiants et système de templates. Elle était également connectée à Supabase (PostgreSQL) pour l’authentification et le stockage des données.",
+    de: "Als Frontend-Entwickler arbeitete ich an einer KI-gestützten Bildungsplattform mit React+TS-Frontend und Python-basiertem FastAPI-Backend. Sie bietet rollenbasierten Zugang für Lehrkräfte/Studierende, KI-gestützte Aufgabenerstellung (Schreiben, Lesen, Hören mit TTS und Konversation mit KI/Sprachagent), Klassenverwaltung, Aufgabenverfolgung, Studierendenanalysen und ein Templatesystem. Angebunden an eine Supabase-Datenbank (PostgreSQL) für Benutzerauthentifizierung und Datenspeicherung.",
+  },
+});

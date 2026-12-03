@@ -55,9 +55,11 @@ per_web_venzer/
 │   │   │   ├── Projects.tsx     # Projects showcase
 │   │   │   ├── Experience.tsx   # Work & education timeline
 │   │   │   └── Contact.tsx      # Contact information
-│   │   ├── data/                # Static content
-│   │   │   ├── projects.ts      # Project data and metadata
-│   │   │   ├── experience.ts    # Work and education history
+│   │   ├── data/                # Static content (see data/DATA_GUIDE.md)
+│   │   │   ├── projects/        # One file per project (entries/) + display order (index.ts)
+│   │   │   ├── experience/      # One file per work/education entry + timeline order
+│   │   │   ├── classifications.ts # Project filter options with labels per language
+│   │   │   ├── i18n.ts          # Supported languages
 │   │   │   └── skills.ts        # Technical skills
 │   │   ├── pages/               # Route pages
 │   │   │   ├── Index.tsx        # Main portfolio page
@@ -163,8 +165,10 @@ npm run test:watch   # Run tests in watch mode
 
 ### Updating Content
 
-- **Projects**: Edit `frontend/src/data/projects.ts` to add/modify project entries
-- **Experience**: Edit `frontend/src/data/experience.ts` to update work history and education
+- **Projects**: One file per project in `frontend/src/data/projects/entries/`, registered in `projects/index.ts` (which also sets the display order)
+- **Experience**: One file per entry in `frontend/src/data/experience/entries/`, registered in `experience/index.ts`
+- **Filter classifications**: Edit the label tables in `frontend/src/data/classifications.ts`
+- Step-by-step instructions and templates: [`frontend/src/data/DATA_GUIDE.md`](frontend/src/data/DATA_GUIDE.md)
 - **Skills**: Edit `frontend/src/data/skills.ts` to modify technical skills
 - **Images**: Add project images to `frontend/public/images/`
 - **Documents**: Add CV/resume to `frontend/public/pdfs/`

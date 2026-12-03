@@ -68,7 +68,7 @@
                 "no_projects_txt": "Ningún proyecto coincide con estos filtros. Prueba limpiar los filtros o elegir opciones diferentes."
             },
             "projects_entries": {
-                "not_here": "Consulta frontend/src/data/project.ts para ver la lista completa de proyectos."
+                "not_here": "Consulta frontend/src/data/projects/ para ver la lista completa de proyectos."
             },
             "project_specifics": {
                 "display_description_btn": "Mostrar descripción",
@@ -84,7 +84,7 @@
         "experience_section": {
             "section_title": "Experiencia/Trayectoria",
             "experience_entries": {
-                "not_here": "Consulta frontend/src/data/experience.ts para ver la lista completa de entradas de experiencia."
+                "not_here": "Consulta frontend/src/data/experience/ para ver la lista completa de entradas de experiencia."
             },
             "download_cv_btn": "Descargar CV / Currículum",
             "go_to_project_btn": "Ir al proyecto",

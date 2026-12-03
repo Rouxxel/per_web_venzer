@@ -8,14 +8,16 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import type { ProjectId } from "@/data/projects";
+
 export type ProjectFocusRequest = {
-  projectTitle: string;
+  projectId: ProjectId;
   requestId: number;
 };
 
 type ProjectFocusContextValue = {
   focusRequest: ProjectFocusRequest | null;
-  focusProject: (projectTitle: string) => void;
+  focusProject: (projectId: ProjectId) => void;
   clearFocusRequest: () => void;
   /** Waits for the Projects scroll started on "Go to project" (or runs it if missing). */
   awaitProjectsSectionScroll: () => Promise<void>;
@@ -28,9 +30,9 @@ export function ProjectFocusProvider({ children }: { children: ReactNode }) {
   /** Section scroll started on click so it runs in the same frame as the gesture. */
   const projectsScrollPromiseRef = useRef<Promise<boolean> | null>(null);
 
-  const focusProject = useCallback((projectTitle: string) => {
+  const focusProject = useCallback((projectId: ProjectId) => {
     projectsScrollPromiseRef.current = smoothScrollToId("projects");
-    setFocusRequest({ projectTitle, requestId: Date.now() });
+    setFocusRequest({ projectId, requestId: Date.now() });
   }, []);
 
   const clearFocusRequest = useCallback(() => {

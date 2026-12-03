@@ -1,0 +1,43 @@
+import { defineProject } from "../types";
+
+export default defineProject({
+  id: "helpvenz",
+  title: "HelpVenz - Logistics and Aid for Venezuela",
+  image: "/images/helpvenz/logo.jpg",
+  tags: [
+    "Next.js",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS",
+    "FastAPI",
+    "Python",
+    "Supabase",
+    "PostgreSQL",
+    "Realtime",
+    "Row Level Security",
+    "MapLibre GL",
+    "PWA",
+    "MiniMax M3",
+    "LangChain",
+    "Tavily",
+    "AI Assistant",
+    "Rate Limiting",
+    "CORS",
+    "Cloudflare Turnstile",
+    "Vercel",
+    "FastAPI Cloud",
+    "Disaster Response",
+    "i18n",
+  ],
+  classifications: ["Fullstack", "Personal", "Database", "Web", "Humanitarian", "Disaster Relieve"],
+  links: {
+    github: "https://github.com/peresramirez/helpvenz",
+    live_demo: "https://helpvenz.vercel.app/",
+  },
+  description: {
+    en: "Humanitarian aid coordination platform for Venezuela after the June 2026 earthquake. Mobile-first, Spanish-first platform that works with weak connection: unified feed for needs (rescue, water, medicine) and offers, person registry (missing/safe/deceased) searchable by name/age/zone, shelter offers/requests, affected buildings reporting with damage level and rescue priority, map view with clustering and live dashboard. Features 'Brújula' AI assistant (LangChain ReAct over MiniMax M3) that queries HelpVenz database and web (Tavily) with live tool usage display. No registration required, real-time updates via Supabase Realtime, bilingual (ES/EN), Web Push notifications and PWA. Built with Next.js 16 frontend, FastAPI backend, Supabase PostgreSQL (RLS for public reads, backend writes for security) and deployed on Vercel + FastAPI Cloud.",
+    es: "Plataforma de coordinación de ayuda humanitaria para Venezuela tras el terremoto de junio de 2026. Plataforma móvil-primero, español-primero que funciona con conexión débil: feed unificado de necesidades (rescate, agua, medicinas) y ofertas, registro de personas (desaparecidas/a salvo/fallecidas) buscable por nombre/edad/zona, ofertas/solicitudes de refugio, reporte de edificios afectados con nivel de daño y prioridad de rescate, vista de mapa con clustering y dashboard en vivo. Incluye asistente de IA 'Brújula' (LangChain ReAct sobre MiniMax M3) que consulta la base de datos de HelpVenz y la web (Tavily) con visualización en vivo del uso de herramientas. Sin registro requerido, actualizaciones en tiempo real vía Supabase Realtime, bilingüe (ES/EN), notificaciones Web Push y PWA. Construido con frontend Next.js 16, backend FastAPI, Supabase PostgreSQL (RLS para lecturas públicas, escrituras vía backend para seguridad) y desplegado en Vercel + FastAPI Cloud.",
+    fr: "Plateforme de coordination d'aide humanitaire pour le Venezuela après le séisme de juin 2026. Plateforme mobile-first, espagnol-first qui fonctionne avec connexion faible : feed unifié de besoins (secours, eau, médicaments) et offres, registre de personnes (disparues/saines/décédées) searchable par nom/âge/zone, offres/demandes de refuge, signalement de bâtiments affectés avec niveau de dégâts et priorité de secours, vue de carte avec clustering et dashboard en temps réel. Inclut assistant IA 'Brújula' (LangChain ReAct sur MiniMax M3) qui interroge la base de données HelpVenz et le web (Tavily) avec visualisation en temps réel de l'utilisation des outils. Sans inscription requise, mises à jour en temps réel via Supabase Realtime, bilingue (ES/EN), notifications Web Push et PWA. Construit avec frontend Next.js 16, backend FastAPI, Supabase PostgreSQL (RLS pour lectures publiques, écritures via backend pour sécurité) et déployé sur Vercel + FastAPI Cloud.",
+    de: "Humanitäre Koordinationsplattform für Venezuela nach dem Erdbeben im Juni 2026. Mobile-first, Spanisch-first, schwache Verbindung: einheitlicher Feed für Bedarfe (Rettung, Wasser, Medizin) und Angebote, Personenregister (vermisst/sicher/verstorben) nach Name/Alter/Zone, Unterkunftsangebote/-anfragen, Gebäudemeldungen mit Schadensstufe und Rettungspriorität, Kartenansicht mit Clustering und Live-Dashboard. KI-Assistent „Brújula“ (LangChain ReAct über MiniMax M3) mit Live-Tool-Anzeige; Supabase Realtime, zweisprachig (ES/EN), Web Push und PWA. Next.js-16-Frontend, FastAPI-Backend, Supabase PostgreSQL (RLS), Deployment auf Vercel + FastAPI Cloud.",
+  },
+});

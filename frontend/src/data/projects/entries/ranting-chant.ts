@@ -1,0 +1,42 @@
+import { defineProject } from "../types";
+
+export default defineProject({
+  id: "ranting-chant",
+  title: "Ranting Chant - Housing middleman platform",
+  image: "/images/ranting_chant/frut_logo.jpeg",
+  tags: [
+    "React",
+    "TypeScript",
+    "Vite",
+    "TanStack Router",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Radix UI",
+    "Python",
+    "FastAPI",
+    "Gemini API",
+    "Generative AI",
+    "ElevenLabs",
+    "Twilio",
+    "REST API",
+    "PostgreSQL",
+    "Supabase",
+    "RLS",
+    "MCP",
+    "Docker",
+    "Render",
+    "Property Management",
+  ],
+  classifications: ["Fullstack", "Web", "Database", "Hackathon", "AI/Data", "MCP"],
+  links: {
+    github: "https://github.com/Rouxxel/ranting_chant",
+    demo: "https://youtu.be/IO3J0MM25KE",
+    live_demo: "https://ranting-chant.vercel.app/",
+  },
+  description: {
+    en: "Full-stack property ops platform with a Frutiger Aero design. Tenants report housing and maintenance issues through natural-language chat with optional voice input; Google Gemini classifies requests by type, urgency, sentiment and escalation. Managers and owners use role-based dashboards to filter, approve and resolve requests, coordinate vendors and trigger email/SMS notifications via Resend and Twilio; possesses ElevenLabs and Gradium powering transcription and text-to-speech. Features a production-ready PostgreSQL database schema with normalized tables (units, request status/assignment history), Row Level Security (RLS) policies and Supabase Auth mapping.",
+    es: "Plataforma full-stack de operaciones inmobiliarias con diseño Frutiger Aero. Los inquilinos reportan incidencias de vivienda y mantenimiento mediante chat en lenguaje natural con entrada de voz opcional; Google Gemini clasifica solicitudes por tipo, urgencia, sentimiento y escalamiento. Gerentes y propietarios usan dashboards por rol para filtrar, aprobar y resolver solicitudes, coordinar proveedores y enviar notificaciones por email/SMS con Resend y Twilio; posee transcripción y text-to-speech de ElevenLabs y Gradium. Incorpora un esquema de base de datos PostgreSQL listo para producción con relaciones normalizadas (unidades, historial de estados/asignaciones), políticas de seguridad a nivel de fila (RLS) y mapeo de cuentas de usuario para la integración con Supabase Auth.",
+    fr: "Plateforme full-stack d'opérations immobilières avec un design Frutiger Aero. Les locataires signalent des problèmes de logement et de maintenance via un chat en langage naturel avec saisie vocale optionnelle ; Google Gemini classe les demandes par type, urgence, sentiment et escalade. Gestionnaires et propriétaires utilisent des tableaux de bord par rôle pour filtrer, approuver et résoudre les demandes, coordonner les prestataires et déclencher des notifications email/SMS via Resend et Twilio, avec transcription et synthèse vocale ElevenLabs et Gradium. Intègre un schéma de base de données PostgreSQL prêt pour la production avec des relations normalisées (unités, historique des statuts/affectations), des politiques de sécurité au niveau des lignes (RLS) et un mappage des comptes utilisateurs pour l'intégration de Supabase Auth.",
+    de: "Full-Stack-Immobilienplattform im Frutiger-Aero-Design. Mieter melden Wohn- und Wartungsprobleme per natürlichsprachlichem Chat mit optionaler Spracheingabe; Google Gemini klassifiziert nach Typ, Dringlichkeit, Sentiment und Eskalation. Rollenbasierte Dashboards für Manager/Eigentümer; E-Mail/SMS via Resend und Twilio; ElevenLabs und Gradium für Transkription und TTS. Produktionsreifes PostgreSQL-Schema mit normalisierten Tabellen, RLS und Supabase Auth.",
+  },
+});

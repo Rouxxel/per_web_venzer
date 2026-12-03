@@ -1,0 +1,40 @@
+import { defineProject } from "../types";
+
+export default defineProject({
+  id: "repilot",
+  title: "Repilot - AI site visit copilot",
+  image: "/images/repilot/repilot_logo.png",
+  tags: [
+    "Python",
+    "FastAPI",
+    "React",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS",
+    "Gemini API",
+    "Nebius",
+    "Gradium",
+    "Tavily",
+    "ClickHouse",
+    "Multimodal AI",
+    "Vision-Language Models",
+    "Speech-to-Text",
+    "Text-to-Speech",
+    "LLM",
+    "Pydantic",
+    "pytest",
+    "Docker",
+    "REST API",
+  ],
+  classifications: ["Fullstack", "Web", "AI/Data", "Hackathon", "Industrial", "Mobile"],
+  links: {
+    github: "https://github.com/Rouxxel/repilot",
+    demo: "https://youtu.be/Z2NvWKmnAnM",
+  },
+  description: {
+    en: "Multimodal AI copilot for residential solar, battery, wallbox and heat pump site visits, built at Big Berlin Hack 2026. Given unsorted site photos, a diarized conversation transcript and optional voice notes, it fills complex installation checklists automatically: pixel-first photo sorting into exact slots with a quality gate (glare, blur, finger obstructions), grounded field filling with clickable photo and timestamped transcript citations, confidence scores and deterministic conditional visibility. Zero-hallucination guardrails never guess missing answers or pre-fill signatures; cross-modal conflict detection flags spoken-vs-visual contradictions and domain hazards (asbestos roofs, outdated fuse cabinets, heat pump clearances) with live German regulatory citations (TRGS 519, VDE-AR-N 4100, TA Lärm) via Tavily. Features a hands-free voice copilot (Gradium STT/TTS), mobile field mode with a cellar offline-queue, a two-tier model router (Gemini primary, Nebius failover), FastAPI backend, React 19 frontend and a benchmark suite scoring 100% zero-hallucination rate and 86.3% field accuracy.",
+    es: "Copiloto de IA multimodal para visitas técnicas de instalaciones residenciales de solar, baterías, wallbox y bombas de calor, construido en el Big Berlin Hack 2026. A partir de fotos sin ordenar, una transcripción diarizada de la conversación y notas de voz opcionales, rellena checklists complejos de instalación automáticamente: ordenación de fotos pixel-first en slots exactos con quality gate (reflejos, desenfoque, dedos obstruyendo), rellenado de campos con citas clicables de fotos y transcripción con timestamp, scores de confianza y visibilidad condicional determinista. Los guardrails de cero-alucinación nunca inventan respuestas ausentes ni pre-rellenan firmas; la detección de conflictos cross-modal señala contradicciones entre lo hablado y lo visual y peligros de dominio (techos de amianto, armarios de fusibles antiguos, distancias de bombas de calor) con citas regulatorias alemanas en vivo (TRGS 519, VDE-AR-N 4100, TA Lärm) vía Tavily. Incluye un copiloto de voz manos libres (Gradium STT/TTS), modo de campo móvil con cola offline para sótanos, un router de modelos de dos niveles (Gemini primario, failover a Nebius), backend FastAPI, frontend React 19 y una suite de benchmarks con 100% de tasa de cero-alucinación y 86,3% de precisión de campos.",
+    fr: "Copilote IA multimodal pour les visites techniques résidentielles de solaire, batteries, wallbox et pompes à chaleur, construit au Big Berlin Hack 2026. À partir de photos non triées, d'une transcription diarisée de la conversation et de notes vocales optionnelles, il remplit automatiquement des checklists d'installation complexes : tri de photos pixel-first dans des slots exacts avec quality gate (reflets, flou, doigts obstruant), remplissage de champs avec citations cliquables de photos et de transcription horodatée, scores de confiance et visibilité conditionnelle déterministe. Les garde-fous zéro-hallucination ne devinent jamais les réponses absentes ni ne pré-remplissent les signatures ; la détection de conflits cross-modaux signale les contradictions entre parole et image ainsi que les dangers du domaine (toits en amiante, armoires à fusibles obsolètes, dégagements de pompes à chaleur) avec des citations réglementaires allemandes en direct (TRGS 519, VDE-AR-N 4100, TA Lärm) via Tavily. Comprend un copilote vocal mains libres (Gradium STT/TTS), un mode terrain mobile avec file offline pour les caves, un routeur de modèles à deux niveaux (Gemini primaire, failover Nebius), un backend FastAPI, un frontend React 19 et une suite de benchmarks avec 100 % de taux zéro-hallucination et 86,3 % de précision des champs.",
+    de: "Multimodaler KI-Copilot für Vor-Ort-Termine bei privaten Solar-, Batterie-, Wallbox- und Wärmepumpen-Installationen, gebaut beim Big Berlin Hack 2026. Aus unsortierten Baustellenfotos, einem diarisierten Gesprächstranskript und optionalen Sprachnotizen füllt er komplexe Installations-Checklisten automatisch aus: pixel-first-Fotosortierung in exakte Slots mit Quality-Gate (Reflexionen, Unschärfe, Finger im Bild), belegbasiertes Ausfüllen mit klickbaren Foto- und zeitgestempelten Transkript-Zitaten, Konfidenz-Scores und deterministischer Conditional Visibility. Zero-Hallucination-Guardrails raten fehlende Antworten nie und füllen Unterschriften nie vorab aus; die cross-modale Konflikterkennung meldet Widersprüche zwischen Gesprochenem und Sichtbarem sowie Domänen-Gefahren (Asbestdächer, veraltete Sicherungsschränke, Wärmepumpen-Abstände) mit Live-Zitaten deutscher Vorschriften (TRGS 519, VDE-AR-N 4100, TA Lärm) via Tavily. Enthält einen Hands-free-Sprachcopiloten (Gradium STT/TTS), Mobile-Field-Mode mit Keller-Offline-Queue, einen Two-Tier-Model-Router (Gemini primär, Nebius-Failover), FastAPI-Backend, React-19-Frontend und eine Benchmark-Suite mit 100 % Zero-Hallucination-Rate und 86,3 % Feld-Accuracy.",
+  },
+});

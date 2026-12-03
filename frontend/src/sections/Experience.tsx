@@ -33,7 +33,7 @@ const Experience = () => {
           <div className="space-y-10">
             {experienceEntries.map((entry, i) => (
               <motion.div
-                key={i}
+                key={entry.id}
                 initial={{ opacity: 0, x: -40 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -56,7 +56,7 @@ const Experience = () => {
                 <p
                   className={cn(
                     "text-sm text-muted-foreground",
-                    !entry.relatedProjectTitle && "mb-3",
+                    !entry.relatedProjectId && "mb-3",
                   )}
                 >
                   {entry.link != null && entry.link.trim() !== "" ? (
@@ -74,10 +74,10 @@ const Experience = () => {
                   )}
                   ; {entry.location}
                 </p>
-                {entry.relatedProjectTitle ? (
+                {entry.relatedProjectId ? (
                   <button
                     type="button"
-                    onClick={() => focusProject(entry.relatedProjectTitle!)}
+                    onClick={() => focusProject(entry.relatedProjectId!)}
                     className="mt-1.5 mb-3 block text-sm font-medium text-primary underline decoration-primary/60 underline-offset-2 hover:decoration-primary rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >
                     {language.sections.experience_section.go_to_project_btn}
