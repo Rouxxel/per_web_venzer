@@ -90,7 +90,18 @@ try {
   if (process.argv.includes("--check")) {
     if (!existsSync(baselinePath)) throw new Error(`No baseline at ${baselinePath}`);
     const baseline = JSON.parse(readFileSync(baselinePath, "utf-8"));
-    const differences = diff(baseline, snapshot);
+    // Phase 4 renamed experience `relatedProjectTitle` (a title) to `relatedProjectId` (an id).
+    // Translate the baseline through the current projects so a wrong id still shows up as a diff.
+    const titleToId = new Map(getProjects("en").map((p) => [p.title, p.id]));
+    for (const lang of Object.values(baseline.languages)) {
+      for (const entry of lang.experience) {
+        if (entry.relatedProjectTitle === undefined) continue;
+        entry.relatedProjectId = titleToId.get(entry.relatedProjectTitle) ?? `UNKNOWN TITLE: ${entry.relatedProjectTitle}`;
+        delete entry.relatedProjectTitle;
+      }
+    }
+    const normalizedBaseline = normalize(baseline);
+    const differences = diff(normalizedBaseline, snapshot);
     if (differences.length === 0) {
       console.log("Parity OK: current data matches the baseline.");
     } else {

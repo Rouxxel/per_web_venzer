@@ -4,7 +4,7 @@ import { getProjectCardId } from "@/lib/projectCardId";
 import { sleep, smoothScrollToElement, waitForElementById, waitForLayout } from "@/lib/smoothScroll";
 import { estimateTypewriterDurationMs } from "@/components/TypewriterText";
 import { motion } from "framer-motion";
-import { getProjectsByLanguage, type Project } from "@/data/projects";
+import { getProjectsByLanguage, type Project, type ProjectId } from "@/data/projects";
 import {
   CONTEXT_OPTIONS,
   DOMAIN_TECH_OPTIONS,
@@ -130,46 +130,46 @@ const Projects = () => {
   const [domainFilter, setDomainFilter] = useState<string>(NONE_FILTER_VALUE);
   const [contextFilter, setContextFilter] = useState<string>(NONE_FILTER_VALUE);
   const [industryFilter, setIndustryFilter] = useState<string>(NONE_FILTER_VALUE);
-  /** When true for a title, the full project description is shown; otherwise "Display description". */
-  const [descriptionOpenByTitle, setDescriptionOpenByTitle] = useState<Record<string, boolean>>({});
-  const [descriptionClickCount, setDescriptionClickCount] = useState<Record<string, number>>({});
-  /** When true for a title, project tags are shown; click any tag to hide them again. */
-  const [tagsOpenByTitle, setTagsOpenByTitle] = useState<Record<string, boolean>>({});
-  const [tagsClickCount, setTagsClickCount] = useState<Record<string, number>>({});
+  /** When true for a project id, the full project description is shown; otherwise "Display description". */
+  const [descriptionOpenById, setDescriptionOpenById] = useState<Partial<Record<ProjectId, boolean>>>({});
+  const [descriptionClickCount, setDescriptionClickCount] = useState<Partial<Record<ProjectId, number>>>({});
+  /** When true for a project id, project tags are shown; click any tag to hide them again. */
+  const [tagsOpenById, setTagsOpenById] = useState<Partial<Record<ProjectId, boolean>>>({});
+  const [tagsClickCount, setTagsClickCount] = useState<Partial<Record<ProjectId, number>>>({});
   /** Brief pulse on the card targeted from Experience → Go to project. */
-  const [spotlightProjectTitle, setSpotlightProjectTitle] = useState<string | null>(null);
+  const [spotlightProjectId, setSpotlightProjectId] = useState<ProjectId | null>(null);
   const [expandedProject, setExpandedProject] = useState<Project | null>(null);
   /** Resolves when the focused card's typewriter finishes (see focus sequence). */
   const focusTypingWaitRef = useRef<{
-    projectTitle: string | null;
+    projectId: ProjectId | null;
     resolve: (() => void) | null;
-  }>({ projectTitle: null, resolve: null });
+  }>({ projectId: null, resolve: null });
 
-  const onFocusTypewriterComplete = useCallback((title: string) => {
+  const onFocusTypewriterComplete = useCallback((id: ProjectId) => {
     const wait = focusTypingWaitRef.current;
-    if (wait.projectTitle === title && wait.resolve) {
+    if (wait.projectId === id && wait.resolve) {
       wait.resolve();
-      focusTypingWaitRef.current = { projectTitle: null, resolve: null };
+      focusTypingWaitRef.current = { projectId: null, resolve: null };
     }
   }, []);
 
-  const toggleProjectDescription = (title: string) => {
-    setDescriptionOpenByTitle((prev) => ({ ...prev, [title]: !prev[title] }));
-    setDescriptionClickCount((prev) => ({ ...prev, [title]: (prev[title] ?? 0) + 1 }));
+  const toggleProjectDescription = (id: ProjectId) => {
+    setDescriptionOpenById((prev) => ({ ...prev, [id]: !prev[id] }));
+    setDescriptionClickCount((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
   };
 
-  const toggleProjectTags = (title: string) => {
-    setTagsOpenByTitle((prev) => {
-      const opening = !prev[title];
+  const toggleProjectTags = (id: ProjectId) => {
+    setTagsOpenById((prev) => {
+      const opening = !prev[id];
       if (opening) {
-        setTagsClickCount((counts) => ({ ...counts, [title]: (counts[title] ?? 0) + 1 }));
+        setTagsClickCount((counts) => ({ ...counts, [id]: (counts[id] ?? 0) + 1 }));
       }
-      return { ...prev, [title]: opening };
+      return { ...prev, [id]: opening };
     });
   };
 
-  const closeProjectTags = (title: string) => {
-    setTagsOpenByTitle((prev) => ({ ...prev, [title]: false }));
+  const closeProjectTags = (id: ProjectId) => {
+    setTagsOpenById((prev) => ({ ...prev, [id]: false }));
   };
 
   const filteredProjects = useMemo(
@@ -191,14 +191,14 @@ const Projects = () => {
   useEffect(() => {
     if (!focusRequest) return;
 
-    const { projectTitle } = focusRequest;
-    const cardId = getProjectCardId(projectTitle);
-    const project = projects.find((p) => p.title === projectTitle);
+    const { projectId } = focusRequest;
+    const cardId = getProjectCardId(projectId);
+    const project = projects.find((p) => p.id === projectId);
 
     let cancelled = false;
 
     const runFocusSequence = async () => {
-      setSpotlightProjectTitle(null);
+      setSpotlightProjectId(null);
       if (project?.classifications?.length) {
         const { domain, context, industry } = pickFocusFiltersFromClassifications(
           project.classifications,
@@ -211,8 +211,8 @@ const Projects = () => {
         setContextFilter(NONE_FILTER_VALUE);
         setIndustryFilter(NONE_FILTER_VALUE);
       }
-      setDescriptionOpenByTitle((prev) => ({ ...prev, [projectTitle]: false }));
-      setTagsOpenByTitle((prev) => ({ ...prev, [projectTitle]: false }));
+      setDescriptionOpenById((prev) => ({ ...prev, [projectId]: false }));
+      setTagsOpenById((prev) => ({ ...prev, [projectId]: false }));
 
       await waitForLayout();
       if (cancelled) return;
@@ -232,23 +232,23 @@ const Projects = () => {
 
       await smoothScrollToElement(card);
       if (cancelled) return;
-      setSpotlightProjectTitle(projectTitle);
+      setSpotlightProjectId(projectId);
       await sleep(PROJECT_FOCUS_PAUSE_MS);
 
-      setDescriptionOpenByTitle((prev) => ({ ...prev, [projectTitle]: true }));
+      setDescriptionOpenById((prev) => ({ ...prev, [projectId]: true }));
       setDescriptionClickCount((prev) => ({
         ...prev,
-        [projectTitle]: (prev[projectTitle] ?? 0) + 1,
+        [projectId]: (prev[projectId] ?? 0) + 1,
       }));
 
       if (project?.description) {
         await new Promise<void>((resolvePromise) => {
           const finishTypingWait = () => {
-            if (focusTypingWaitRef.current.projectTitle !== projectTitle) return;
-            focusTypingWaitRef.current = { projectTitle: null, resolve: null };
+            if (focusTypingWaitRef.current.projectId !== projectId) return;
+            focusTypingWaitRef.current = { projectId: null, resolve: null };
             resolvePromise();
           };
-          focusTypingWaitRef.current = { projectTitle, resolve: finishTypingWait };
+          focusTypingWaitRef.current = { projectId, resolve: finishTypingWait };
           const fallbackMs = estimateTypewriterDurationMs(project.description) + 800;
           window.setTimeout(finishTypingWait, fallbackMs);
         });
@@ -257,15 +257,15 @@ const Projects = () => {
       }
       if (cancelled) return;
 
-      setTagsOpenByTitle((prev) => ({ ...prev, [projectTitle]: true }));
+      setTagsOpenById((prev) => ({ ...prev, [projectId]: true }));
       setTagsClickCount((prev) => ({
         ...prev,
-        [projectTitle]: (prev[projectTitle] ?? 0) + 1,
+        [projectId]: (prev[projectId] ?? 0) + 1,
       }));
 
       clearFocusRequest();
       window.setTimeout(() => {
-        setSpotlightProjectTitle((current) => (current === projectTitle ? null : current));
+        setSpotlightProjectId((current) => (current === projectId ? null : current));
       }, 4500);
     };
 
@@ -273,7 +273,7 @@ const Projects = () => {
 
     return () => {
       cancelled = true;
-      focusTypingWaitRef.current = { projectTitle: null, resolve: null };
+      focusTypingWaitRef.current = { projectId: null, resolve: null };
     };
   }, [focusRequest, projects, clearFocusRequest, awaitProjectsSectionScroll]);
 
@@ -366,8 +366,8 @@ const Projects = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProjects.map((project, i) => (
               <motion.div
-                key={project.title}
-                id={getProjectCardId(project.title)}
+                key={project.id}
+                id={getProjectCardId(project.id)}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -379,7 +379,7 @@ const Projects = () => {
                 whileHover={{ y: -8, scale: 1.02, transition: { duration: 0.12, ease: "easeOut" } }}
                 className={cn(
                   "group relative rounded-xl border border-border bg-card p-6 flex flex-col transition-shadow hover:shadow-xl",
-                  spotlightProjectTitle === project.title && "project-card-spotlight",
+                  spotlightProjectId === project.id && "project-card-spotlight",
                 )}
               >
                 <Button
@@ -388,17 +388,17 @@ const Projects = () => {
                   size="icon"
                   className="absolute right-3 top-3 z-10 h-8 w-8 bg-card/80 backdrop-blur-sm hover:bg-accent"
                   aria-label={
-                    expandedProject?.title === project.title
+                    expandedProject?.id === project.id
                       ? language.sections.projects_section.project_specifics.close_project_btn
                       : language.sections.projects_section.project_specifics.expand_project_btn
                   }
                   onClick={() =>
-                    expandedProject?.title === project.title
+                    expandedProject?.id === project.id
                       ? setExpandedProject(null)
                       : setExpandedProject(project)
                   }
                 >
-                  {expandedProject?.title === project.title ? (
+                  {expandedProject?.id === project.id ? (
                     <X className="h-4 w-4" />
                   ) : (
                     <Maximize2 className="h-4 w-4" />
@@ -425,37 +425,37 @@ const Projects = () => {
                 </h3>
                 <button
                   type="button"
-                  onClick={() => toggleProjectDescription(project.title)}
-                  aria-expanded={descriptionOpenByTitle[project.title] === true}
+                  onClick={() => toggleProjectDescription(project.id)}
+                  aria-expanded={descriptionOpenById[project.id] === true}
                   className={cn(
                     "mb-4 flex-1 w-full text-left text-sm leading-relaxed rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                    descriptionOpenByTitle[project.title]
+                    descriptionOpenById[project.id]
                       ? "text-muted-foreground cursor-pointer hover:text-foreground"
                       : "text-primary font-medium underline decoration-primary/60 underline-offset-2 hover:decoration-primary",
                   )}
                 >
-                  {descriptionOpenByTitle[project.title] ? (
+                  {descriptionOpenById[project.id] ? (
                     <TypewriterText
-                      key={`${project.title}-${descriptionClickCount[project.title] ?? 0}`}
+                      key={`${project.id}-${descriptionClickCount[project.id] ?? 0}`}
                       text={project.description}
                       tag="span"
-                      onComplete={() => onFocusTypewriterComplete(project.title)}
+                      onComplete={() => onFocusTypewriterComplete(project.id)}
                     />
                   ) : (
                     language.sections.projects_section.project_specifics.display_description_btn
                   )}
                 </button>
 
-                {tagsOpenByTitle[project.title] ? (
+                {tagsOpenById[project.id] ? (
                   <AnimatedProjectTags
                     tags={project.tags}
-                    animationKey={tagsClickCount[project.title] ?? 0}
-                    onDismiss={() => closeProjectTags(project.title)}
+                    animationKey={tagsClickCount[project.id] ?? 0}
+                    onDismiss={() => closeProjectTags(project.id)}
                   />
                 ) : (
                   <button
                     type="button"
-                    onClick={() => toggleProjectTags(project.title)}
+                    onClick={() => toggleProjectTags(project.id)}
                     aria-expanded={false}
                     className="mb-4 w-full text-left text-sm text-primary font-medium underline decoration-primary/60 underline-offset-2 hover:decoration-primary rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >

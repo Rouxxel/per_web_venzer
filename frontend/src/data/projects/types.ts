@@ -1,5 +1,6 @@
 import type { ProjectClassification } from "../classifications";
 import type { Localized } from "../i18n";
+import type { ProjectId } from "./index";
 
 export interface ProjectLinks {
   github?: string;
@@ -26,7 +27,7 @@ export interface ProjectEntry {
 
 /** Runtime shape consumed by components, with one language resolved. */
 export interface Project {
-  id: string;
+  id: ProjectId;
   title: string;
   description: string;
   tags: string[];

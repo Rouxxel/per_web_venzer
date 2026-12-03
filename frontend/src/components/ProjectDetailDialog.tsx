@@ -70,12 +70,12 @@ function getYouTubeEmbedUrl(url: string | undefined): string | null {
 }
 
 const ProjectDetailDialog = ({ project, open, onClose, linkLabels, mediaLabels }: ProjectDetailDialogProps) => {
-  // Title of the project currently showing its video; keyed by title so switching
+  // Id of the project currently showing its video; keyed by id so switching
   // projects automatically falls back to the image without an effect.
-  const [videoProjectTitle, setVideoProjectTitle] = useState<string | null>(null);
+  const [videoProjectId, setVideoProjectId] = useState<Project["id"] | null>(null);
 
   const handleClose = () => {
-    setVideoProjectTitle(null);
+    setVideoProjectId(null);
     onClose();
   };
 
@@ -91,10 +91,10 @@ const ProjectDetailDialog = ({ project, open, onClose, linkLabels, mediaLabels }
   if (!project) return null;
 
   const embedUrl = getYouTubeEmbedUrl(project.demo);
-  const showVideo = videoProjectTitle === project.title;
+  const showVideo = videoProjectId === project.id;
   const canToggleMedia = embedUrl != null && Boolean(project.image);
   const isVideoVisible = embedUrl != null && (showVideo || !project.image);
-  const toggleMedia = () => setVideoProjectTitle(showVideo ? null : project.title);
+  const toggleMedia = () => setVideoProjectId(showVideo ? null : project.id);
 
   // 100dvh tracks the *visible* viewport on mobile (URL bar shown/hidden); 100vh does not,
   // which is what pushed the dialog's bottom edge off-screen.

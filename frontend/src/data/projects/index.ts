@@ -84,7 +84,7 @@ export const PROJECT_ENTRIES = [
 
 export type ProjectId = (typeof PROJECT_ENTRIES)[number]["id"];
 
-const toProject = (entry: ProjectEntry, code: LanguageCode): Project => ({
+const toProject = (entry: (typeof PROJECT_ENTRIES)[number], code: LanguageCode): Project => ({
   id: entry.id,
   title: entry.title,
   image: entry.image,
