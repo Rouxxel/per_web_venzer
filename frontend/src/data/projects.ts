@@ -1,4 +1,4 @@
-import type { ProjectClassification } from "./projectClassifications";
+import type { ProjectClassification } from "./classifications";
 
 export interface Project {
   title: string;

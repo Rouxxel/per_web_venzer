@@ -13,7 +13,7 @@ import {
   NONE_FILTER_VALUE,
   pickFocusFiltersFromClassifications,
   type ProjectClassification,
-} from "@/data/projectClassifications";
+} from "@/data/classifications";
 import ProjectDetailDialog from "@/components/ProjectDetailDialog";
 import { ExternalLink, Github, Maximize2, Play, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
