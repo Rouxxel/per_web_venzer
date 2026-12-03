@@ -1,0 +1,42 @@
+import { defineProject } from "../types";
+
+export default defineProject({
+  id: "prod-watch",
+  title: "Prod Watch - Inventory and cashier system",
+  image: "/images/prod_watch/logo_downscaled.jpg",
+  tags: [
+    "React",
+    "TypeScript",
+    "TanStack Start",
+    "TanStack Router",
+    "TanStack Query",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Java",
+    "Spring Boot",
+    "JPA",
+    "Flyway",
+    "PostgreSQL",
+    "Supabase",
+    "REST API",
+    "Redis",
+    "JWT",
+    "Multi-tenancy",
+    "RBAC",
+    "Docker",
+    "Vercel",
+    "Render",
+  ],
+  classifications: ["Fullstack", "Database", "Web", "Personal", "Industrial", "Finance/Fintech", "Logistics/Supply Chain"],
+  links: {
+    github: "https://github.com/Rouxxel/Prod_Watcher",
+    //demo: "",
+    live_demo: "https://prod-watcher.vercel.app/",
+  },
+  description: {
+    en: "Multi-tenant SaaS inventory and point-of-sale system for businesses with one or more warehouses. Built with React 19 + TanStack Start frontend and Spring Boot 3 + Java 17 backend, it features stock movements (/IN /OUT /TRANSFER /ADJUSTMENT), cashier with multi-warehouse cart, transaction history, audit log and ecosystem-based multi-tenancy with RBAC. Uses Supabase PostgreSQL with Flyway migrations and Supabase Auth for JWT authentication.",
+    es: "Sistema SaaS multi-arrendatario de inventario y punto de venta para empresas con uno o más almacenes. Construido con frontend React 19 + TanStack Start y backend Spring Boot 3 + Java 17, cuenta con movimientos de stock (/ENTRADA /SALIDA /TRANSFERENCIA /AJUSTE), cajero con carrito multi-almacén, historial de transacciones, log de auditoría y multi-tenancy basado en ecosistema con RBAC. Usa Supabase PostgreSQL con migraciones Flyway y Supabase Auth para autenticación JWT.",
+    fr: "Système SaaS multi-tenancy d'inventaire et de point de vente pour entreprises avec un ou plusieurs entrepôts. Construit avec frontend React 19 + TanStack Start et backend Spring Boot 3 + Java 17, il comporte des mouvements de stock (/ENTRÉE /SORTIE /TRANSFERT /AJUSTEMENT), caisse avec panier multi-entrepôt, historique de transactions, log d'audit et multi-tenancy basé sur écosystème avec RBAC. Utilise Supabase PostgreSQL avec migrations Flyway et Supabase Auth pour authentification JWT.",
+    de: "Multi-Tenant-SaaS für Inventar und Kasse mit einem oder mehreren Lagern. React-19- + TanStack-Start-Frontend und Spring-Boot-3- + Java-17-Backend: Bestandsbewegungen (/IN /OUT /TRANSFER /ADJUSTMENT), Kasse mit Multi-Lager-Warenkorb, Transaktionshistorie, Audit-Log und Ökosystem-Multi-Tenancy mit RBAC. Supabase PostgreSQL mit Flyway-Migrationen und Supabase Auth (JWT).",
+  },
+});

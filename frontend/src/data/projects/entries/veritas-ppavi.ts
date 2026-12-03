@@ -1,0 +1,40 @@
+import { defineProject } from "../types";
+
+export default defineProject({
+  id: "veritas-ppavi",
+  title: "VERITAS protocol PPAVI - Privacy first",
+  image: "/images/veritas_ppavi/logo.png",
+  tags: [
+    "React",
+    "TypeScript",
+    "TanStack Start",
+    "TanStack Router",
+    "Vite",
+    "Tailwind CSS",
+    "Cloudflare Workers",
+    "Rust",
+    "gRPC",
+    "C#",
+    "ASP.NET Core",
+    ".NET",
+    "Supabase",
+    "PostgreSQL",
+    "REST API",
+    "Zod",
+    "Docker",
+    "Vitest",
+    "Playwright",
+  ],
+  classifications: ["Fullstack", "Web", "Personal", "Privacy", "Government"],
+  links: {
+    //live_demo: "",
+    //demo: "",
+    //github: "",
+  },
+  description: {
+    en: "Privacy-Preserving Age Verification Infrastructure (PPAVI) - the v1 reference implementation of the VERITAS protocol. Monorepo MVP with a React + TanStack Start frontend (untrusted presentation layer on Cloudflare Workers), an ASP.NET Core 8 public REST API (multipart document intake, orchestration, one-time private-key delivery), a Rust gRPC cryptographic core (Ed25519 keys, issuer-scoped PseudoID, credential signing) and Supabase/PostgreSQL for public credential metadata only. Core privacy invariant: verify identity once, discard the document, retain only cryptographic proof, no PII, OCR output, or private keys stored server-side; the frontend never parses documents or performs crypto. The full registration pipeline is wired and testable end-to-end locally with synthetic documents; real government ID extraction and production HMAC/key custody remain deferred. Released under the VERITAS PPAVI Source License 1.0 (Attribution and Non-Commercial Use): source-available for personal, academic and non-profit use with required attribution; commercial use requires prior written permission.",
+    es: "Infraestructura de Verificación de Edad que Preserva la Privacidad (PPAVI) - implementación de referencia v1 del protocolo VERITAS. MVP monorepo con frontend React + TanStack Start (capa de presentación no confiable en Cloudflare Workers), API REST pública ASP.NET Core 8 (ingesta multipart de documentos, orquestación, entrega única de clave privada), núcleo criptográfico Rust gRPC (claves Ed25519, PseudoID con alcance de emisor, firma de credenciales) y Supabase/PostgreSQL solo para metadatos públicos de credenciales. Invariante de privacidad central: verificar la identidad una vez, descartar el documento, conservar solo la prueba criptográfica, sin PII, salida OCR ni claves privadas almacenadas en el servidor; el frontend nunca analiza documentos ni realiza criptografía. El pipeline completo de registro está conectado y es testeable end-to-end localmente con documentos sintéticos; la extracción de IDs gubernamentales reales y la custodia de claves/HMAC de producción quedan pendientes. Publicado bajo la VERITAS PPAVI Source License 1.0 (atribución y uso no comercial): código fuente disponible para uso personal, académico y sin ánimo de lucro con atribución obligatoria; el uso comercial requiere permiso previo por escrito.",
+    fr: "Infrastructure de Vérification d'Âge Préservant la Confidentialité (PPAVI) - implémentation de référence v1 du protocole VERITAS. MVP monorepo avec frontend React + TanStack Start (couche de présentation non fiable sur Cloudflare Workers), API REST publique ASP.NET Core 8 (prise en charge multipart de documents, orchestration, livraison unique de clé privée), cœur cryptographique Rust gRPC (clés Ed25519, PseudoID à portée émetteur, signature de credentials) et Supabase/PostgreSQL pour les métadonnées publiques uniquement. Invariant de confidentialité central : vérifier l'identité une fois, supprimer le document, ne conserver que la preuve cryptographique, pas de PII, sortie OCR ni clés privées stockées côté serveur ; le frontend n'analyse jamais les documents ni effectue de cryptographie. Le pipeline d'enregistrement complet est câblé et testable end-to-end localement avec des documents synthétiques ; l'extraction d'IDs gouvernementaux réels et la garde de clés/HMAC de production restent à implémenter. Publié sous la VERITAS PPAVI Source License 1.0 (attribution et usage non commercial) : code source disponible pour un usage personnel, académique et à but non lucratif avec attribution obligatoire ; tout usage commercial nécessite une autorisation écrite préalable.",
+    de: "Privacy-Preserving Age Verification Infrastructure (PPAVI) - v1-Referenzimplementierung des VERITAS-Protokolls. Monorepo-MVP: React + TanStack Start (untrusted presentation layer auf Cloudflare Workers), ASP.NET Core 8 REST-API (Multipart-Dokumentenintake, Orchestrierung, einmalige Private-Key-Auslieferung), Rust-gRPC-Kryptokern (Ed25519, issuer-scoped PseudoID, Credential-Signing), Supabase/PostgreSQL nur für öffentliche Credential-Metadaten. Kern-Invariante: einmal verifizieren, Dokument verwerfen, nur kryptografischen Nachweis behalten - keine PII, OCR oder Private Keys serverseitig; Frontend parst keine Dokumente und führt keine Krypto aus. Registrierungspipeline lokal end-to-end testbar; echte Ausweisextraktion und Produktions-HMAC/Key-Custody ausstehend. Veröffentlicht unter der VERITAS PPAVI Source License 1.0 (Namensnennung und nicht-kommerzielle Nutzung): Quellcode für private, akademische und gemeinnützige Nutzung mit Pflicht zur Namensnennung verfügbar; kommerzielle Nutzung erfordert eine vorherige schriftliche Genehmigung.",
+  },
+});
