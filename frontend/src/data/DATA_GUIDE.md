@@ -1,22 +1,182 @@
 # Portfolio Data Guide
 
-Reference for adding or editing content in `frontend/src/data/`.  
-All four files are plain TypeScript — no build step needed beyond saving.
+Reference for adding or editing content in `frontend/src/data/`.
+Everything is plain TypeScript: save the file and the dev server picks it up.
+
+Every entity owns its translations. A project or experience entry is **one file** that contains its fields and its text in every supported language, so there is nothing to keep in sync across files.
 
 ---
 
 ## Files at a glance
 
-| File | What it controls |
-|---|---|
-| `skills.ts` | Skills section — grouped skill chips |
-| `experience.ts` | Experience / Education timeline entries |
-| `projectClassifications.ts` | Filter dropdown options for the Projects section |
-| `projects.ts` | Project cards (all languages) |
+```text
+src/data/
+├── i18n.ts                  # Supported languages, Localized<T> type, "Present" label
+├── classifications.ts       # Filter options for the Projects section (with labels per language)
+├── skills.ts                # Skills section (not translated)
+├── projects/
+│   ├── index.ts             # Display order of project cards
+│   ├── types.ts             # Project shape
+│   └── entries/<id>.ts      # One file per project
+├── experience/
+│   ├── index.ts             # Timeline order
+│   ├── types.ts             # Experience shape
+│   └── entries/<id>.ts      # One file per timeline entry
+└── data.test.ts             # Integrity checks (run with npm test)
+```
+
+Components only use the public helpers (`getProjectsByLanguage`, `getExperienceByLanguage`, `getProjectFilterLocalization`), so adding content never requires component changes.
 
 ---
 
-## 1. Adding a skill
+## 1. Adding a project
+
+### Step 1: Add the image
+
+Place it in `frontend/public/images/<project-folder>/` and reference it as `"/images/<project-folder>/<file>"`. The leading `/` is required.
+
+### Step 2: Create `projects/entries/<id>.ts`
+
+The `id` is a stable kebab-case name (e.g. `quisby-rhinestone`). The **filename must be the id**. Copy this template, or an existing entry:
+
+```ts
+import { defineProject } from "../types";
+
+export default defineProject({
+  id: "my-project",
+  title: "My Project - Short tagline",
+  image: "/images/my_project/logo.png",
+  tags: [
+    "React",
+    "TypeScript",
+  ],
+  classifications: ["Fullstack", "Web", "Personal"],
+  links: {
+    github: "https://github.com/you/repo",
+    demo: "https://youtu.be/...",
+    live_demo: "https://my-project.vercel.app",
+    //github: "https://...",   // commented-out links are fine
+  },
+  description: {
+    en: "One or two sentences describing what the project does, the tech used and your role.",
+    es: "...",
+    fr: "...",
+    de: "...",
+  },
+});
+```
+
+Fields:
+
+| Field | Required | Notes |
+|---|---|---|
+| `id` | yes | Kebab-case, unique, equal to the filename. Used for card anchors (`#project-card-<id>`) and experience links. |
+| `title` | yes | Shown as-is in every language. Can be renamed freely; nothing depends on it. |
+| `image` | no | Path under `public/`, starting with `/`. |
+| `tags` | yes | Tech/tool chips. Not translated. |
+| `classifications` | yes | Values from `classifications.ts`. Needs at least one **Domain / Technical** and one **Context / Origin** value; Industry / Theme is optional. |
+| `links` | no | `github`, `demo` (rendered as "Showcase"), `live_demo` (rendered as "Live demo"). Any subset, including none. Without any link the card shows a "Not Available" badge. |
+| `description` | yes | All supported languages are required. |
+
+A `demo` link to YouTube (`youtu.be/...` or `youtube.com/watch?v=...`) also enables the "Watch video" toggle in the expanded project view.
+
+### Step 3: Register it in `projects/index.ts`
+
+Add an import and put it in `PROJECT_ENTRIES` at the position where the card should appear (top = first card):
+
+```ts
+import myProject from "./entries/my-project";
+
+export const PROJECT_ENTRIES = [
+  siemens,
+  // ...
+  myProject,
+  portfolioWebsite,
+] as const;
+```
+
+Forgetting this step fails `npm test` ("files in entries/ not listed in index.ts").
+
+### Reordering or removing a project
+
+- Reorder: move its line in `PROJECT_ENTRIES`.
+- Remove: delete its line and import, then delete the entry file. If an experience entry links to it, the compiler points at that `relatedProjectId`.
+
+---
+
+## 2. Adding an experience or education entry
+
+### Step 1: Create `experience/entries/<id>.ts`
+
+```ts
+import { defineExperience } from "../types";
+
+export default defineExperience({
+  id: "acme",
+  type: "work",                                   // "work" | "education"
+  period: { start: "08.2026", end: "12.2026" },   // MM.YYYY; omit `end` while ongoing
+  link: "https://acme.example.com",               // optional
+  relatedProjectId: "my-project",                 // optional: shows a "Go to project" link
+  company: "Acme Corp",                           // string, or { en, es, fr, de } if it differs per language
+  title: {
+    en: "Senior Frontend Developer",
+    es: "Desarrollador Frontend Senior",
+    fr: "Développeur Frontend Senior",
+    de: "Senior-Frontend-Entwickler",
+  },
+  location: {
+    en: "Berlin, Germany",
+    es: "Berlín, Alemania",
+    fr: "Berlin, Allemagne",
+    de: "Berlin, Deutschland",
+  },
+  description: {
+    en: "...",
+    es: "...",
+    fr: "...",
+    de: "...",
+  },
+});
+```
+
+- **Ongoing roles:** omit `period.end`. The period is shown as "Present" / "Presente" / "Présent" / "Heute" per language (from `PRESENT_LABEL` in `i18n.ts`). When the role ends, add `end` once and every language updates.
+- **`relatedProjectId`** must be an existing project id. A typo is a compile error.
+
+### Step 2: Register it in `experience/index.ts`
+
+Add the import and put it in `EXPERIENCE_ENTRIES` (top = first entry in the timeline). As with projects, forgetting this fails `npm test`.
+
+---
+
+## 3. Adding or changing a filter classification
+
+**File:** `classifications.ts`
+
+There are three layers, each a table keyed by the canonical value used in project `classifications`:
+
+| Table | Dropdown label |
+|---|---|
+| `DOMAIN_TECH_LABELS` | Domain / Technical |
+| `CONTEXT_LABELS` | Context / Origin |
+| `INDUSTRY_THEME_LABELS` | Industry / Theme |
+
+**Add an option:** add one row to the relevant table. Row order is dropdown order.
+
+```ts
+"Embedded": { en: "Embedded", es: "Embebido", fr: "Embarqué", de: "Eingebettet" },
+```
+
+That is the only change needed: the new value is immediately valid in project `classifications`, and a missing translation is a compile error.
+
+**Fix a translation:** edit the label in its row. Only that label changes.
+
+**Rename a canonical value** (the row key): rename the key, then run `npx tsc --noEmit -p tsconfig.app.json`. The compiler lists every project that still uses the old value.
+
+The filter titles and the "None" option are in `FILTER_UI_LABELS` in the same file.
+
+---
+
+## 4. Adding a skill
 
 **File:** `skills.ts`
 
@@ -25,7 +185,7 @@ Skills are grouped into named sections. Each section renders as a labelled group
 ```ts
 export const skillSections: SkillSection[] = [
   {
-    section: "frameworks",   // internal key — maps to a translation label
+    section: "frameworks",   // internal key, maps to a translation label
     skills: [
       "React",
       "Vite",
@@ -37,235 +197,67 @@ export const skillSections: SkillSection[] = [
 ];
 ```
 
-**Steps:**
-1. Find the section that fits (e.g. `"languages"`, `"frameworks"`, `"ai"`, `"providers"`, etc.).
+1. Find the section that fits (e.g. `"languages"`, `"frameworks"`, `"ai"`, `"providers"`).
 2. Append the skill string to its `skills` array.
-3. To add a brand-new section, append a new `{ section: "mysection", skills: [...] }` object to `skillSections`. Then add the matching translation key to every language file under `frontend/src/languages/` (look for the `skills_section` block).
+3. To add a new section, append `{ section: "mysection", skills: [...] }` to `skillSections`, then add the matching translation key to every language file under `frontend/src/languages/` (in the `skills_section` block).
 
-**Skills are not translated** — the strings are displayed as-is in every language.
-
----
-
-## 2. Adding an experience or education entry
-
-**File:** `experience.ts`
-
-There are three language arrays: `experience_en`, `experience_es`, `experience_fr`.  
-`getExperienceByLanguage(code)` picks the right one at runtime.
-
-### Interface
-
-```ts
-interface ExperienceEntry {
-  title: string;       // job title or degree name
-  company: string;     // employer or university
-  location: string;    // city, country
-  link: string;        // URL for the company/university
-  period: string;      // "MM.YYYY — MM.YYYY"  (use "Present" / "Actualidad" etc. for ongoing)
-  description: string; // paragraph shown on expand
-  type: "work" | "education";
-}
-```
-
-### Steps
-
-1. Add the English entry to `experience_en` (insert at the top to show it first in the timeline):
-
-```ts
-{
-  title: "Senior Frontend Developer",
-  company: "Acme Corp",
-  location: "Berlin, Germany",
-  link: "https://acme.example.com",
-  period: "08.2025 — Present",
-  description: "Built and maintained the design system...",
-  type: "work",
-},
-```
-
-2. Add the **same entry translated** to `experience_es` and `experience_fr` at the same array position.  
-   Keep `link`, `period` and `type` identical — only translate `title`, `company` (if needed), `location` and `description`.
-
-3. If you only speak English and don't want to translate right now, copy the English object verbatim into the other arrays — it will fall back gracefully.
+**Skills are not translated**: the strings are displayed as-is in every language.
 
 ---
 
-## 3. Adding a new project classification (filter option)
+## 5. Adding a language
 
-**File:** `projectClassifications.ts`
+1. Add the code to `SUPPORTED_LANGUAGES` in `i18n.ts`.
+2. Add the UI language JSON to `frontend/src/languages/` and register it in `language_invoker.ts` (see the guide comment at the bottom of that file).
+3. Run `npx tsc --noEmit -p tsconfig.app.json`. The compiler lists every place that needs the new language:
+   - `PRESENT_LABEL` in `i18n.ts`
+   - every row and `FILTER_UI_LABELS` in `classifications.ts`
+   - `description` in every project entry
+   - `title`, `location`, `description` (and a localized `company`) in every experience entry
+   - the language registry in `language_invoker.ts`
 
-Classifications are split into three canonical lists that power the three filter dropdowns:
-
-| Constant | Dropdown label |
-|---|---|
-| `DOMAIN_TECH_OPTIONS` | Domain / Technical |
-| `CONTEXT_OPTIONS` | Context / Origin |
-| `INDUSTRY_THEME_OPTIONS` | Industry / Theme |
-
-### Adding a new option to an existing list
-
-**Rule:** The canonical English arrays are the source of truth. Every localized array must have the **same number of items in the same order** — they are matched by index.
-
-**Example — adding "Finance" to Industry / Theme:**
-
-1. `INDUSTRY_THEME_OPTIONS` (English canonical):
-```ts
-export const INDUSTRY_THEME_OPTIONS = [
-  "Gaming",
-  "Educational",
-  "Industrial",
-  "AR",
-  "Military",
-  "Finance",   // ← add here
-] as const;
-```
-
-2. `INDUSTRY_THEME_OPTIONS_ES` (Spanish, same index):
-```ts
-export const INDUSTRY_THEME_OPTIONS_ES = [
-  "Videojuegos",
-  "Educación",
-  "Industrial",
-  "RA",
-  "Militar",
-  "Finanzas",  // ← add at the same position
-] as const;
-```
-
-3. `INDUSTRY_THEME_OPTIONS_FR` (French, same index):
-```ts
-export const INDUSTRY_THEME_OPTIONS_FR = [
-  "Jeux vidéo",
-  "Éducation",
-  "Industrielle",
-  "RA",
-  "Militaire",
-  "Finance",   // ← add at the same position
-] as const;
-```
-
-4. TypeScript will automatically include `"Finance"` in the `IndustryThemeClassification` union type — no extra type changes needed.
-
-5. You can now use `"Finance"` in any project's `classifications` array.
-
-### Adding a completely new filter category (advanced)
-
-This requires changes in multiple places and is rarely needed. Only do this if none of the three existing dropdowns fit:
-
-1. Define a new canonical array (e.g. `SIZE_OPTIONS`) and its localized variants.
-2. Add a new `export type SizeClassification = (typeof SIZE_OPTIONS)[number]` and add it to the `ProjectClassification` union.
-3. Add the new array to `ALL_CLASSIFICATIONS`.
-4. Add a new label key to `PROJECT_FILTER_LABELS` and all localized label objects.
-5. Update `getProjectFilterLocalization` to return the new options.
-6. Add a new filter `<Select>` in `frontend/src/sections/Projects.tsx` following the existing pattern.
+There are no per-language arrays or `if` chains to extend.
 
 ---
 
-## 4. Adding a new project
+## 6. Checks
 
-**File:** `projects.ts`
+Run these from `frontend/` before committing:
 
-### Interface
-
-```ts
-interface Project {
-  title: string;                          // unique — used as the key everywhere
-  description: string;                    // shown when the user clicks "Display description"
-  tags: string[];                         // tech/tool chips shown on the card
-  classifications: ProjectClassification[]; // must be valid values from projectClassifications.ts
-  github?: string;                        // optional — omit or leave empty string to hide
-  demo?: string;                          // optional — renders as "Showcase" link
-  live_demo?: string;                     // optional — renders as "Live demo" link
-  image?: string;                         // optional — path relative to /public
-}
+```bash
+npx tsc --noEmit -p tsconfig.app.json   # types: missing translations, invalid classifications, bad project ids
+npm test                                # data integrity (src/data/data.test.ts)
 ```
 
-`demo` and `live_demo` are both optional external links. Use `demo` for videos/recordings and `live_demo` for a deployed URL. You can have both, one, or neither.  
-If none of `github`, `demo`, or `live_demo` are set, the card shows a "Not Available" badge.
+`npm test` also runs in CI. The data tests fail, naming the entry, when:
 
-### Steps
-
-#### Step 1 — Add the image
-
-Place the image in `frontend/public/images/<project-slug>/` (create the folder if needed).  
-Reference it as `"/images/<project-slug>/filename.png"` — the leading `/` is required.
-
-#### Step 2 — Add the English entry to `projects_en`
-
-Insert it at the position you want it to appear in the grid (top = first card).
-
-```ts
-{
-  title: "My New Project",
-  image: "/images/my-project/image.png",
-  description:
-    "One or two sentences describing what the project does, the tech used and your role.",
-  tags: [
-    "React",
-    "TypeScript",
-    "FastAPI",
-    // ... any strings you like
-  ],
-  classifications: ["Fullstack", "Web", "Hackathon"],
-  github: "https://github.com/you/repo",
-  demo: "https://vimeo.com/...",
-  live_demo: "https://myproject.vercel.app",
-},
-```
-
-**Valid classification values** (copy-paste from the lists in `projectClassifications.ts`):
-
-- Domain: `"Backend"` `"Frontend"` `"Fullstack"` `"Mobile"` `"Database"` `"Web"` `"AI / Data"` `"AR"`
-- Context: `"Professional"` `"Personal"` `"University"` `"Hackathon"` `"Research"`
-- Industry: `"Gaming"` `"Educational"` `"Industrial"` `"AR"` `"Military"`
-
-You can mix from all three lists freely.
-
-#### Step 3 — Add Spanish and French descriptions
-
-Find the `projectDescriptionsEs` and `projectDescriptionsFr` objects and add an entry keyed by the **exact same title string**:
-
-```ts
-// in projectDescriptionsEs
-"My New Project":
-  "Descripción en español del proyecto...",
-
-// in projectDescriptionsFr
-"My New Project":
-  "Description en français du projet...",
-```
-
-If you skip a language, the English description is used as fallback — no crash, just untranslated text.
-
-#### Step 4 — Adding a new language entirely (future)
-
-When you add a new language (e.g. German `"de"`):
-
-1. Create `projectDescriptionsDe` record with all project titles as keys.
-2. Create `projects_de` by mapping `projects_en` with the new descriptions (copy the `projects_fr` block as a template).
-3. Add `if (languageCode === "de") return projects_de;` to `getProjectsByLanguage`.
-4. Do the same in `projectClassifications.ts` (add `DOMAIN_TECH_OPTIONS_DE`, etc.) and wire it into `getProjectFilterLocalization`.
-5. Add the language JSON file to `frontend/src/languages/` and register it in `language_invoker.ts`.
+- an entry file is not registered in its `index.ts` (or is registered without a file), or its `id` differs from its filename
+- a project id or title is duplicated, or an id is not kebab-case
+- any description, experience title, location or company is empty in some language (catches `""` placeholders)
+- a project has no tags, a blank tag or a duplicate tag
+- an image path does not start with `/` or the file does not exist in `public/`
+- a link is not a valid `https://` URL
+- a project lacks a Domain / Technical or Context / Origin classification, or repeats one
+- an experience period is not `MM.YYYY` or ends before it starts
+- a `relatedProjectId` points to a project that does not exist
 
 ---
 
 ## Quick checklist
 
-### New skill
-- [ ] Add string to the right `skills` array in `skillSections`
+### New project
+- [ ] Image in `frontend/public/images/<folder>/`
+- [ ] `projects/entries/<id>.ts` with all four descriptions (filename = id)
+- [ ] Import + position in `PROJECT_ENTRIES` (`projects/index.ts`)
+- [ ] `npm test` passes
 
 ### New experience entry
-- [ ] Add to `experience_en`
-- [ ] Add translated version to `experience_es`
-- [ ] Add translated version to `experience_fr`
+- [ ] `experience/entries/<id>.ts` (omit `period.end` if ongoing)
+- [ ] Import + position in `EXPERIENCE_ENTRIES` (`experience/index.ts`)
+- [ ] `npm test` passes
 
 ### New classification option
-- [ ] Add to the canonical English array (`DOMAIN_TECH_OPTIONS` / `CONTEXT_OPTIONS` / `INDUSTRY_THEME_OPTIONS`)
-- [ ] Add translated label at the **same index** in the `_ES` array
-- [ ] Add translated label at the **same index** in the `_FR` array
+- [ ] One row in the relevant table in `classifications.ts`
 
-### New project
-- [ ] Drop image in `frontend/public/images/<slug>/`
-- [ ] Add entry to `projects_en` with valid `classifications` values
-- [ ] Add Spanish description to `projectDescriptionsEs`
-- [ ] Add French description to `projectDescriptionsFr`
+### New skill
+- [ ] String added to the right `skills` array in `skills.ts`

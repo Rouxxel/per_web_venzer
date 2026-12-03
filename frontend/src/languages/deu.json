@@ -68,7 +68,7 @@
                 "no_projects_txt": "Keine Projekte entsprechen diesen Filtern. Versuche, die Filter zu löschen oder andere Optionen zu wählen."
             },
             "projects_entries": {
-                "not_here": "Siehe frontend/src/data/project.ts für die vollständige Projektliste."
+                "not_here": "Siehe frontend/src/data/projects/ für die vollständige Projektliste."
             },
             "project_specifics":{
                 "display_description_btn": "Beschreibung anzeigen",
@@ -84,7 +84,7 @@
         "experience_section": {
             "section_title": "Erfahrung/Werdegang",
             "experience_entries": {
-                "not_here": "Siehe frontend/src/data/experience.ts für die vollständige Liste der Erfahrungseinträge."
+                "not_here": "Siehe frontend/src/data/experience/ für die vollständige Liste der Erfahrungseinträge."
             },
             "download_cv_btn": "CV / Lebenslauf herunterladen",
             "go_to_project_btn": "Zum Projekt",
