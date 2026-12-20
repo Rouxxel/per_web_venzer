@@ -35,6 +35,7 @@ import worthjob from "./entries/worthjob";
 import quisbyRhinestone from "./entries/quisby-rhinestone";
 import repilot from "./entries/repilot";
 import pocketdesk from "./entries/pocketdesk";
+import asf from "./entries/asf";
 import portfolioWebsite from "./entries/portfolio-website";
 
 export type { Project, ProjectEntry, ProjectLinks } from "./types";
@@ -79,6 +80,7 @@ export const PROJECT_ENTRIES = [
   quisbyRhinestone,
   repilot,
   pocketdesk,
+  asf,
   portfolioWebsite,
 ] as const;
 
