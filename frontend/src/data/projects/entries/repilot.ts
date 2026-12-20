@@ -29,6 +29,7 @@ export default defineProject({
   classifications: ["Fullstack", "Web", "AI/Data", "Hackathon", "Industrial", "Mobile"],
   links: {
     github: "https://github.com/Rouxxel/repilot",
+    live_demo: "https://repilot-silk.vercel.app/",
     demo: "https://youtu.be/Z2NvWKmnAnM",
   },
   description: {
